@@ -1,0 +1,64 @@
+{
+  "description": "Example configuration for building product matching datasets",
+
+  "synthetic_data": {
+    "enabled": true,
+    "num_unique_products": 200,
+    "variations_per_product": 3,
+    "output_path": "data/synthetic_products.jsonl",
+    "random_seed": 42
+  },
+
+  "data_builder": {
+    "input_path": "data/synthetic_products.jsonl",
+    "output_dir": "data/product_matching",
+    "input_format": "jsonl",
+
+    "field_mapping": {
+      "product_id_field": "product_id",
+      "product_text_field": "",
+      "title_field": "title",
+      "description_field": "description",
+      "category_field": "category",
+      "brand_field": "brand"
+    },
+
+    "negative_sampling": {
+      "num_hard_negatives": 5,
+      "num_random_negatives": 3,
+      "same_category_hard_negatives": true
+    },
+
+    "data_split": {
+      "test_split_ratio": 0.15,
+      "random_seed": 42
+    },
+
+    "filtering": {
+      "min_text_length": 10,
+      "max_pairs_per_product": 10
+    },
+
+    "task_instruction": "Retrieve similar e-commerce products that match the query product"
+  },
+
+  "training": {
+    "model": "Qwen/Qwen3-Embedding-0.6B",
+    "loss_type": "infonce",
+    "learning_rate": 6e-6,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "num_train_epochs": 3,
+    "evaluation_strategy": "steps",
+    "eval_steps": 50,
+    "save_steps": 50,
+    "deepspeed": "zero3"
+  },
+
+  "infonce_settings": {
+    "temperature": 0.01,
+    "use_batch": true,
+    "hard_negatives": false,
+    "mask_fake_negative": false
+  }
+}

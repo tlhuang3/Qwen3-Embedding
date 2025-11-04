@@ -1,0 +1,18 @@
+# Requirements for data building tools
+
+# No additional dependencies required beyond Python standard library
+# The data building tools use only standard library modules:
+# - json
+# - csv
+# - pathlib
+# - random
+# - logging
+# - dataclasses
+# - collections
+
+# Optional: For using the generated data with SWIFT training
+# ms-swift>=2.0.0
+
+# Optional: For data analysis and validation
+# pandas>=1.5.0
+# numpy>=1.23.0
